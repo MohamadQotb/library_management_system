@@ -11,14 +11,14 @@ abstract class BaseRepository implements BaseRepositoryInterface
 {
     public function __construct(protected Model $model) {}
 
-    public function all(array $relations = []): Collection
+    public function all(array $relations = [], array $counts = []): Collection
     {
-        return $this->model->with($relations)->latest()->get();
+        return $this->model->with($relations)->withCount($counts)->latest()->get();
     }
 
-    public function show(int $id, array $relations = []): Model
+    public function show(int $id, array $relations = [], array $counts = []): Model
     {
-        return $this->model->with($relations)->findOrFail($id);
+        return $this->model->with($relations)->withCount($counts)->findOrFail($id);
     }
     public function update(int $id, array $data = []): Model
     {

@@ -5,6 +5,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -20,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
-            return route('login');
+            return Route::has('login') ? route('login') : null;
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -40,11 +42,19 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
-    if ($request->is('api/*')) {
-        return response()->json([
-            'status'  => false,
-            'message' => 'Resource not found.',
-        ], 404);
-    }
-});
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'status'  => false,
+                    'message' => 'Resource not found.',
+                ], 404);
+            }
+        });
+        $exceptions->render(function (MethodNotAllowedHttpException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'status'  => false,
+                    'message' => 'Method not allowed.',
+                ], 405);
+            }
+        });
     })->create();

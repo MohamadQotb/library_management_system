@@ -7,15 +7,15 @@ use App\Http\Requests\Book\IndexBookRequest;
 use App\Http\Requests\Book\StoreBookRequest;
 use App\Http\Requests\Book\UpdateBookRequest;
 use App\Http\Resources\BookResource;
-use App\Repositories\Eloquent\BookRepository;
+use App\Repositories\Interfaces\BookRepositoryInterface;
 
 class BookController extends Controller
 {
-    public function __construct(protected BookRepository $bookRepository) {}
+    public function __construct(protected BookRepositoryInterface $bookRepository) {}
     public function index(IndexBookRequest $request)
     {
         $validated = $request->validated();
-        $perPage = $validated['per_page'] ?? 10;
+        $perPage = (int) ($validated['per_page'] ?? 10);
         $books = $this->bookRepository->paginateWithFilters($validated, $perPage);
         return $this->paginatedResponse("Books Retrieved Successfully", BookResource::collection($books), 200);
     }

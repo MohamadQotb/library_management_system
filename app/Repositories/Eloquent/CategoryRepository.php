@@ -12,10 +12,14 @@ class CategoryRepository extends BaseRepository implements CategoryRepositoryInt
         parent::__construct($model);
     }
 
-    public function hasBooks(int $id): bool
+    public function deleteIfEmpty(int $id): bool
     {
         $category = $this->model->findOrFail($id);
 
-        return $category->books()->exists();
+        if ($category->books()->exists()) {
+            return false;
+        }
+
+        return (bool) $category->delete();
     }
 }

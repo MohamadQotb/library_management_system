@@ -22,7 +22,8 @@ class BookRepository extends BaseRepository implements BookRepositoryInterface
             ->when(!empty($filters['search']), function ($query) use ($filters) {
                 $search = $filters['search'];
                 $query->where(function ($q) use ($search) {
-                    $q->where('title', 'like', "%{$search}%");
+                    $q->where('title', 'like', "%{$search}%")
+                        ->orWhere('author', 'like', "%{$search}%");
                 });
             })
             ->latest()

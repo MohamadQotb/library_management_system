@@ -24,6 +24,7 @@ class UpdateCategoryRequest extends BaseApiRequest
                 'sometimes',
                 'required',
                 'string',
+                'min:2',
                 'max:50',
                 Rule::unique('categories', 'name')->ignore($categoryId),
             ],
