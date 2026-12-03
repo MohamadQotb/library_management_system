@@ -49,7 +49,7 @@ app/
 │   ├── Category.php
 │   └── User.php
 ├── Repositories/
-│   ├── Contracts/
+│   ├── Interfaces/
 │   └── Eloquent/
 └── Traits/
     └── ApiResponseTrait.php
