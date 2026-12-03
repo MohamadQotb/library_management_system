@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +23,7 @@ class AuthController extends Controller
         ]);
         $token = $user->createToken('api-token')->plainTextToken;
 
-        return $this->successResponse("User Registered Successfully", ['user' => $user, 'token' => $token], 201);
+        return $this->successResponse("User Registered Successfully", ['user' => new UserResource($user), 'token' => $token], 201);
     }
 
     public function login(LoginRequest $request)
@@ -34,12 +35,12 @@ class AuthController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $token = $user->createToken("api_token")->plainTextToken;
-        return $this->successResponse("User Logged In Successfully", ['user' => $user, 'token' => $token], 200);
+        return $this->successResponse("User Logged In Successfully", ['user' => new UserResource($user), 'token' => $token], 200);
     }
 
     public function profile(Request $request)
     {
-        return $this->successResponse("User Profile Retrieved Successfully", $request->user(), 200);
+        return $this->successResponse("User Profile Retrieved Successfully", new UserResource($request->user()), 200);
     }
     public function logout(Request $request)
     {
