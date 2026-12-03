@@ -13,6 +13,6 @@ Route::controller(AuthController::class)->prefix("auth")->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('categories', CategoryController::class);
-    Route::apiResource('books', BookController::class);
+    Route::apiResource('categories', CategoryController::class)->whereNumber('category');
+    Route::apiResource('books', BookController::class)->whereNumber('book');
 });

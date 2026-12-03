@@ -10,6 +10,7 @@ class Book extends Model
         'title',
         'author',
         'price',
+        'category_id',
     ];
     public function category()
     {
