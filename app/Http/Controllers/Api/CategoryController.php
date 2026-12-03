@@ -18,7 +18,7 @@ class CategoryController extends Controller
         $categories = $this->categoryRepository->all();
         return $this->successResponse("Categories Retrieved Successfully", CategoryResource::collection($categories), 200);
     }
-    public function create(StoreCategoryRequest $request)
+    public function store(StoreCategoryRequest $request)
     {
         $data = $request->validated();
         $category = $this->categoryRepository->create($data);
